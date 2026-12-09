@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffd60a">
+  <title>VIGNETTA RIBELLE — Albo #1</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-CMN8ht-1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CcMjAjm8.css">
+</head>
+<body>
+  <main class="comic-shell" id="comic-shell" data-phase="cover" data-testid="comic-shell">
+    <!-- COPERTINA FUMETTO (PRIMO IMPATTO 0s: ZERO DASHBOARD, SOLO MONDO VIVO + 1 BOTTONE!) -->
+    <header class="cover-header" id="cover-header">
+      <div class="issue-pill">ALBO #1 · EDIZIONE BETA</div>
+      <h1 class="cover-title">VIGNETTA <span>RIBELLE</span></h1>
+      <p class="cover-tagline">Spingi i nemici nel TNT, fuori pagina o nei loro stessi colpi!</p>
+    </header>
+
+    <!-- BARRA COMPATTA IN PARTITA (SOLO ESSENZIALE: PAGINA, CUORI, ENERGIA, AUDIO) -->
+    <header class="play-bar" id="play-bar" hidden>
+      <div class="play-left">
+        <span class="page-badge" id="page-badge" data-testid="page-badge">PAG. 1/5</span>
+        <div class="stat-chips">
+          <span class="chip hp-chip" id="hp-chip" data-testid="hp-chip">♥ 5/5</span>
+          <span class="chip energy-chip" id="energy-chip" data-testid="energy-chip">⚡ 2/2</span>
+          <span class="chip enemy-chip" id="enemy-chip" data-testid="enemy-chip">☠ 2</span>
+        </div>
+      </div>
+      <div class="play-actions">
+        <button type="button" id="btn-music" class="ink-icon-btn" title="Musica" aria-label="Musica">🎵</button>
+        <button type="button" id="btn-sfx" class="ink-icon-btn" title="Effetti" aria-label="Effetti">🔊</button>
+        <button type="button" id="btn-restart" class="ink-icon-btn" title="Ricomincia Albo" aria-label="Ricomincia">↻</button>
+      </div>
+    </header>
+
+    <!-- FUMETTO PARLATO VIVO SOPRA LA VIGNETTA -->
+    <div class="speech-strip" id="speech-strip" hidden>
+      <span class="speech-speaker" id="speech-speaker">KAI</span>
+      <span class="speech-text" id="speech-text"></span>
+    </div>
+
+    <!-- TAVOLA DEL FUMETTO (CANVAS QUADRATO VIVO) -->
+    <section class="panel-stage" id="panel-stage">
+      <canvas id="comic-canvas" width="540" height="540" tabindex="0" aria-label="Tavola di gioco Vignetta Ribelle: usa frecce e Invio oppure tocca una casella"></canvas>
+    </section>
+
+    <!-- OVERLAY GIRO DI PAGINA (BIVIO NARRATIVO ILLUSTRATO, NATIVE <dialog>) -->
+    <dialog class="comic-overlay" id="fork-overlay" data-testid="fork-overlay" aria-labelledby="fork-title">
+      <div class="comic-modal">
+        <span class="modal-kicker" id="fork-kicker">GIRO DI PAGINA</span>
+        <h2 id="fork-title">Scegli la prossima vignetta</h2>
+        <p class="modal-story" id="fork-story"></p>
+        <div class="fork-choices" id="fork-choices" data-testid="fork-choices"></div>
+      </div>
+    </dialog>
+
+    <!-- OVERLAY EPILOGO / FINE ALBO -->
+    <dialog class="comic-overlay" id="end-overlay" data-testid="end-overlay" aria-labelledby="end-title">
+      <div class="comic-modal end-modal">
+        <span class="modal-kicker" id="end-kicker">ALBO #1</span>
+        <h2 id="end-title">VITTORIA!</h2>
+        <div class="rank-stamp" id="end-rank" data-testid="end-rank">S+</div>
+        <p class="modal-story" id="end-story"></p>
+        <div class="end-metrics">
+          <div><span>PUNTI</span><strong id="end-score">0</strong></div>
+          <div><span>DOMINO</span><strong id="end-domino">0</strong></div>
+          <div><span>FUOCO AMICO</span><strong id="end-ff">0</strong></div>
+        </div>
+        <button type="button" class="big-comic-btn" id="btn-play-again" data-testid="btn-play-again">
+          NUOVO ALBO! ▶
+        </button>
+      </div>
+    </dialog>
+
+    <!-- BOTTONE UNICO DI COPERTINA -->
+    <footer class="cover-footer" id="cover-footer">
+      <button type="button" class="big-comic-btn" id="btn-start" data-testid="btn-start">
+        SFOGLIA E GIOCA! ▶
+      </button>
+    </footer>
+
+    <!-- DOCK CARTE MOSSA & CONTROLLI IN PARTITA -->
+    <footer class="action-dock" id="action-dock" hidden>
+      <div class="dock-controls">
+        <button type="button" class="mode-btn" id="btn-move" data-testid="btn-move">
+          👟 PASSO GRATIS <span id="move-count">(1)</span>
+        </button>
+        <span class="action-hint" id="action-hint">Tocca una casella gialla!</span>
+        <button type="button" class="end-turn-btn" id="btn-end-turn" data-testid="btn-end-turn">
+          FINE TURNO ▶
+        </button>
+      </div>
+      <div class="hand-tray" id="hand-tray" data-testid="hand-tray"></div>
+    </footer>
+  </main>
+
+</body>
+</html>
